@@ -25,7 +25,7 @@ export default function StoryStage() {
             </p>
             <div className="mt-[18px] min-[820px]:mt-[min(24px,2.6svh)] min-[820px]:mb-[min(14px,1.6svh)] flex items-center justify-center gap-[24px]">
               <a
-                className={`${BTN_BASE} bg-white text-[#082c86] hover:bg-[#eaf2ff]`}
+                className={`${BTN_BASE} bg-white text-[#0844a8] hover:bg-[#e7f3ff]`}
                 href="#pricing"
               >
                 {ORDEXE_BRAND.heroPrimaryCta}
@@ -138,14 +138,14 @@ export default function StoryStage() {
                   >
                     <div className="flex items-baseline justify-between gap-[14px]">
                       <h3 className="flex items-baseline gap-[12px] font-serif text-[25px] min-[820px]:text-[28px] font-normal leading-[1.12] tracking-[-0.02em] text-ink">
-                        <span className="font-sans text-[12px] font-medium tracking-[0.04em] text-[#0b4cf2]">
+                        <span className="font-sans text-[12px] font-medium tracking-[0.04em] text-[#1877f2]">
                           0{step.number}
                         </span>
                         {step.title}
                       </h3>
                       <span
                         aria-hidden="true"
-                        className="h-[6px] w-[6px] shrink-0 rounded-full bg-[#0b4cf2]/20 transition-colors duration-400 group-[.now]/step:bg-[#0b4cf2]"
+                        className="h-[6px] w-[6px] shrink-0 rounded-full bg-[#1877f2]/20 transition-colors duration-400 group-[.now]/step:bg-[#1877f2]"
                       />
                     </div>
                     <p className="max-h-0 overflow-hidden pl-[28px] text-[15px] leading-[1.55] text-soft opacity-0 transition-[max-height,margin,opacity] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] group-[.now]/step:mt-[10px] group-[.now]/step:max-h-[120px] group-[.now]/step:opacity-100 [text-wrap:balance]">

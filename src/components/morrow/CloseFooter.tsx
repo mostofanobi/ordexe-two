@@ -12,16 +12,16 @@ export default function CloseFooter() {
           className="pointer-events-none absolute inset-0"
           style={{
             background: [
-              // Deep vibrant center core spanning generously tall & wide
-              "radial-gradient(76% 48% at 50% 50%, rgba(8, 66, 240, 0.96) 0%, rgba(16, 86, 248, 0.72) 48%, rgba(28, 108, 255, 0.24) 76%, rgba(255, 255, 255, 0) 99%)",
+              // Classic Facebook Blue #1877F2 / #0866FF center core spanning generously tall & wide
+              "radial-gradient(76% 48% at 50% 50%, rgba(8, 102, 255, 0.96) 0%, rgba(24, 119, 242, 0.72) 48%, rgba(54, 141, 255, 0.24) 76%, rgba(255, 255, 255, 0) 99%)",
               // Left lobe gently balanced near center line
-              "radial-gradient(62% 45% at 14% 48%, rgba(20, 94, 255, 0.88) 0%, rgba(24, 104, 255, 0.44) 52%, rgba(255, 255, 255, 0) 96%)",
+              "radial-gradient(62% 45% at 14% 48%, rgba(24, 119, 242, 0.88) 0%, rgba(36, 128, 250, 0.44) 52%, rgba(255, 255, 255, 0) 96%)",
               // Right lobe gently balanced near center line
-              "radial-gradient(64% 46% at 86% 52%, rgba(44, 126, 255, 0.86) 0%, rgba(24, 102, 252, 0.42) 52%, rgba(255, 255, 255, 0) 96%)",
-              // Subtle upper-right cerulean lift for gentle non-straight contour
-              "radial-gradient(56% 36% at 66% 44%, rgba(68, 148, 255, 0.40) 0%, rgba(255, 255, 255, 0) 94%)",
-              // Subtle lower-left azure dip for gentle non-straight contour
-              "radial-gradient(56% 36% at 32% 56%, rgba(36, 118, 255, 0.38) 0%, rgba(255, 255, 255, 0) 94%)",
+              "radial-gradient(64% 46% at 86% 52%, rgba(54, 141, 255, 0.86) 0%, rgba(24, 119, 242, 0.42) 52%, rgba(255, 255, 255, 0) 96%)",
+              // Subtle upper-right sky blue lift for gentle non-straight contour
+              "radial-gradient(56% 36% at 66% 44%, rgba(79, 159, 255, 0.40) 0%, rgba(255, 255, 255, 0) 94%)",
+              // Subtle lower-left Facebook azure dip for gentle non-straight contour
+              "radial-gradient(56% 36% at 32% 56%, rgba(45, 136, 255, 0.38) 0%, rgba(255, 255, 255, 0) 94%)",
             ].join(", "),
           }}
         />
@@ -100,7 +100,7 @@ export default function CloseFooter() {
             {ORDEXE_BRAND.closeLead}
           </p>
           <a
-            className={`${BTN_BASE} mt-[26px] bg-white text-[#082c86] shadow-[0_10px_30px_-8px_rgba(4,28,110,0.4)] hover:bg-[#eaf2ff]`}
+            className={`${BTN_BASE} mt-[26px] bg-white text-[#0844a8] shadow-[0_10px_30px_-8px_rgba(8,68,168,0.38)] hover:bg-[#e7f3ff]`}
             href="#pricing"
           >
             {ORDEXE_BRAND.closeCta}

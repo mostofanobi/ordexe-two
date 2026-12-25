@@ -90,7 +90,7 @@ function CheckIcon({ light }: { light?: boolean }) {
       viewBox="0 0 18 18"
       fill="none"
       className={`h-[18px] w-[18px] shrink-0 ${
-        light ? "text-[#93c5fd]" : "text-[#0b4cf2]"
+        light ? "text-[#93c5fd]" : "text-[#1877f2]"
       }`}
     >
       <circle
@@ -165,7 +165,7 @@ export default function PricingSection() {
               }`}
             >
               Yearly
-              <span className="rounded-full bg-[#e8f0ff] px-[8px] py-[2px] text-[11px] font-semibold text-[#0b4cf2]">
+              <span className="rounded-full bg-[#e7f3ff] px-[8px] py-[2px] text-[11px] font-semibold text-[#1877f2]">
                 Save 17%
               </span>
             </button>
@@ -183,12 +183,12 @@ export default function PricingSection() {
               return (
                 <div
                   key={tier.id}
-                  className="premium relative flex min-h-[500px] flex-col overflow-hidden rounded-[24px] bg-[#061844] p-[28px] min-[820px]:p-[34px] text-white shadow-[0_28px_64px_-24px_rgba(8,44,134,0.42)]"
+                  className="premium relative flex min-h-[500px] flex-col overflow-hidden rounded-[24px] bg-[#08306e] p-[28px] min-[820px]:p-[34px] text-white shadow-[0_28px_64px_-24px_rgba(8,102,255,0.42)]"
                 >
-                  {/* Synced aveen.co electric royal-blue aura */}
+                  {/* Synced Facebook Blue aura */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_65%_at_84%_10%,rgba(56,152,255,0.46)_0%,transparent_66%),radial-gradient(75%_60%_at_16%_94%,rgba(11,76,242,0.58)_0%,transparent_64%)]"
+                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_65%_at_84%_10%,rgba(79,159,255,0.48)_0%,transparent_66%),radial-gradient(75%_60%_at_16%_94%,rgba(24,119,242,0.58)_0%,transparent_64%)]"
                   />
                   <svg
                     className="trails absolute inset-0 h-full w-full opacity-40"
@@ -239,7 +239,7 @@ export default function PricingSection() {
                   </ul>
 
                   <a
-                    className={`${BTN_BASE} relative mt-auto w-full bg-white text-[#082c86] hover:bg-[#eaf2ff]`}
+                    className={`${BTN_BASE} relative mt-auto w-full bg-white text-[#0844a8] hover:bg-[#e7f3ff]`}
                     href={tier.href}
                   >
                     {tier.cta}

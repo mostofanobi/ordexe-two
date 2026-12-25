@@ -165,13 +165,13 @@ const common = `
   vec3 aveenField(vec2 uv, vec2 p, float t, float bandFade, float flipCenter) {
     float grid = draftingLines(p, size, 0.0);
 
-    vec3 topDeep = vec3(0.032, 0.255, 0.945);
-    vec3 topBright = vec3(0.115, 0.430, 0.995);
-    vec3 midBlue = vec3(0.055, 0.305, 0.960);
+    vec3 topDeep = vec3(0.031, 0.400, 1.000);   // Facebook #0866FF
+    vec3 topBright = vec3(0.212, 0.553, 1.000); // Bright Azure #368DFF
+    vec3 midBlue = vec3(0.094, 0.467, 0.949);   // Classic Facebook #1877F2
 
     vec3 blueField = mix(topDeep, topBright, smoothstep(0.0, 0.85, uv.x));
     blueField = mix(blueField, midBlue, blob(uv, vec2(0.28 + sin(t * 0.14) * 0.05, flipCenter), vec2(0.55, 0.42)) * 0.65);
-    blueField = mix(blueField, vec3(0.220, 0.560, 1.000), blob(uv, vec2(0.84 + cos(t * 0.12) * 0.04, mix(0.16, 0.84, step(0.5, flipCenter))), vec2(0.46, 0.38)) * 0.54);
+    blueField = mix(blueField, vec3(0.310, 0.624, 1.000), blob(uv, vec2(0.84 + cos(t * 0.12) * 0.04, mix(0.16, 0.84, step(0.5, flipCenter))), vec2(0.46, 0.38)) * 0.54);
 
     // Brighter luminous white diagonal hatching texture inside soft center arch
     float hatch = smoothstep(0.54, 0.94, sin((p.x + p.y) * 1.15));
