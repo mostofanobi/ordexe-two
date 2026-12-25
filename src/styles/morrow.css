@@ -1,0 +1,638 @@
+/*
+ * Minimal CSS layer for Ordexe's scroll stage:
+ * - Dynamic viewport-math CSS variables updated by GSAP / JS
+ * - Browser features Tailwind utilities cannot express cleanly
+ *   (interpolate-size, ::details-content, multi-layer masks,
+ *    runtime classes toggled by GSAP / SplitText)
+ */
+
+:root {
+  --edge: max(48px, calc(50vw - 752px));
+  --col: calc((100vw - 2 * var(--edge) - 264px) / 12);
+  --slot: 0px;
+  --above: 0px;
+  --below: 0px;
+  --beside: 0px;
+  --title: min(5.4vw, 9.2svh, 92px);
+  --heading: clamp(34px, min(3.2vw, 6svh), 54px);
+  --statement: clamp(38px, min(4vw, 7svh), 68px);
+}
+
+html.morrow-html {
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+html.loading .morrow-shell .stage,
+html.loading .morrow-shell .nav {
+  opacity: 0;
+}
+
+/* SplitText mask compensation */
+.morrow-shell .line-mask,
+.morrow-shell .word-mask {
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
+}
+
+.morrow-shell .hero .word {
+  transition: color 0.2s;
+}
+.morrow-shell .hero .pale {
+  color: var(--snow);
+}
+
+.morrow-shell .how .label,
+.morrow-shell .how h2 div {
+  transition: color 0.2s;
+}
+.morrow-shell .how .lit {
+  color: var(--ink);
+}
+.morrow-shell .how .now {
+  opacity: 1;
+}
+
+.morrow-shell .loud div:first-child {
+  margin-left: -0.4em;
+}
+
+/* Dynamic nav states toggled on scroll */
+.morrow-shell .nav:not(.paper) {
+  color: #ffffff;
+}
+.morrow-shell .nav .pale {
+  color: var(--snow);
+}
+.morrow-shell .nav.away {
+  transform: translateY(calc(-100% - 1px));
+}
+.morrow-shell .nav.paper {
+  background: var(--day);
+  box-shadow: 0 1px 0 rgba(12, 28, 43, 0.1);
+}
+.morrow-shell .start.solid {
+  padding: 0 16px;
+  background: var(--ink);
+  color: var(--snow);
+}
+.morrow-shell .start.solid.pale {
+  background: var(--snow);
+  color: var(--ink);
+}
+
+/* Multi-layer underline wipe hover effect */
+.morrow-shell .link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.morrow-shell .link:hover {
+  background-size: 0 1px;
+  background-position: 100% 100%;
+}
+
+/* Pricing star trails dual-axis mask */
+.morrow-shell .trails {
+  fill: none;
+  stroke: #93c5fd;
+  mask:
+    linear-gradient(#000 38%, transparent 62%) intersect,
+    linear-gradient(90deg, transparent 34%, #000 66%);
+  -webkit-mask:
+    linear-gradient(#000 38%, transparent 62%) intersect,
+    linear-gradient(90deg, transparent 34%, #000 66%);
+}
+
+/* Smooth native <details> accordion animation */
+.morrow-shell .list details {
+  interpolate-size: allow-keywords;
+}
+.morrow-shell .list details::details-content {
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    height 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.4s,
+    content-visibility 0.6s allow-discrete;
+}
+.morrow-shell .list details[open]::details-content {
+  height: auto;
+  opacity: 1;
+}
+.morrow-shell .list summary::-webkit-details-marker {
+  display: none;
+}
+.morrow-shell .list summary::after {
+  content: "";
+  width: 13px;
+  height: 13px;
+  flex: none;
+  background:
+    linear-gradient(currentColor, currentColor) 50% / 13px 1px no-repeat,
+    linear-gradient(currentColor, currentColor) 50% / 1px 13px no-repeat;
+  transition: rotate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.morrow-shell .list details[open] summary::after {
+  rotate: 135deg;
+}
+
+/* iPhone Safari safe-area edge tinting */
+.rim {
+  position: fixed;
+  z-index: 7;
+  left: 0;
+  right: 0;
+  height: 6px;
+  pointer-events: none;
+}
+.rim.above {
+  top: 0;
+}
+.rim.below {
+  bottom: 0;
+}
+
+/* Injected app screen views (matrix3d-synced to Three.js devices) */
+.morrow-shell .phone-screen,
+.morrow-shell .watch-screen {
+  position: absolute;
+  left: 50%;
+  top: 50svh;
+  overflow: hidden;
+  background: #060f24;
+  color: #f2f6fa;
+  font-family: var(--app);
+  visibility: hidden;
+  transform-origin: 50% 50%;
+}
+.morrow-shell .phone-screen {
+  z-index: 1;
+  width: 402px;
+  height: 874px;
+  border-radius: 62px;
+}
+.morrow-shell .view {
+  position: absolute;
+  inset: 0;
+  display: none;
+  overflow: hidden;
+  background: #060f24;
+  font-size: 17px;
+  line-height: 22px;
+  letter-spacing: -0.4px;
+}
+.morrow-shell .view h4 {
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  font-family: var(--app);
+}
+.morrow-shell .view img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+.morrow-shell .view .dim {
+  color: rgba(226, 237, 248, 0.62);
+}
+.morrow-shell .view > h4 {
+  position: absolute;
+  left: 24px;
+  top: 78px;
+}
+.morrow-shell .view > .dim {
+  position: absolute;
+  left: 24px;
+  top: 118px;
+}
+
+.morrow-shell .stages {
+  position: absolute;
+  left: 24px;
+  top: 176px;
+  width: 354px;
+  overflow: visible;
+}
+.morrow-shell .stages text,
+.morrow-shell .ridges text {
+  font: 500 13px var(--app);
+  fill: rgba(226, 237, 248, 0.62);
+}
+.morrow-shell .stages .lane {
+  stroke: rgba(226, 237, 248, 0.1);
+}
+.morrow-shell .trace {
+  fill: none;
+  stroke-width: 4.5;
+  stroke-linejoin: round;
+}
+.morrow-shell .tracking .big {
+  position: absolute;
+  left: 22px;
+  top: 498px;
+}
+.morrow-shell .big {
+  font: 400 84px/1 var(--serif);
+  letter-spacing: -4px;
+  font-variant-numeric: lining-nums;
+}
+.morrow-shell .tracking .big + .dim {
+  position: absolute;
+  left: 24px;
+  top: 584px;
+}
+.morrow-shell .trio {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 660px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid rgba(226, 237, 248, 0.14);
+  padding-top: 20px;
+  color: rgba(226, 237, 248, 0.62);
+}
+.morrow-shell .trio b {
+  display: block;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 28px;
+  color: #f2f6fa;
+  font-variant-numeric: tabular-nums;
+}
+
+.morrow-shell .picker {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 170px;
+  height: 250px;
+}
+.morrow-shell .picker > i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 104px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(226, 237, 248, 0.12);
+}
+.morrow-shell .picker div {
+  position: absolute;
+  top: 108px;
+  width: 96px;
+}
+.morrow-shell .picker div:nth-of-type(1) {
+  left: 22px;
+  text-align: right;
+}
+.morrow-shell .picker div:nth-of-type(2) {
+  left: 138px;
+  text-align: center;
+}
+.morrow-shell .picker div:nth-of-type(3) {
+  left: 248px;
+  text-align: center;
+}
+.morrow-shell .picker span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  font-size: 25px;
+  line-height: 34px;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.morrow-shell .group {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 470px;
+  padding: 0 18px;
+  border-radius: 26px;
+  background: rgba(226, 237, 248, 0.09);
+}
+.morrow-shell .group p {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-top: 1px solid rgba(226, 237, 248, 0.12);
+}
+.morrow-shell .group p:first-child {
+  border: 0;
+}
+.morrow-shell .group b {
+  font-weight: 400;
+  color: rgba(226, 237, 248, 0.7);
+  font-variant-numeric: tabular-nums;
+}
+.morrow-shell .foot {
+  position: absolute;
+  left: 34px;
+  right: 34px;
+  top: 644px;
+  font-size: 14px;
+  line-height: 19px;
+  color: rgba(226, 237, 248, 0.62);
+  letter-spacing: -0.1px;
+}
+
+.morrow-shell .ridges {
+  position: absolute;
+  left: 24px;
+  top: 172px;
+  width: 354px;
+  overflow: visible;
+}
+.morrow-shell .ridges path {
+  fill: #060f24;
+  stroke: #60a5fa;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  transform-box: view-box;
+  transform-origin: 0 78px;
+}
+.morrow-shell .ridges .now {
+  stroke: #60a5fa;
+  stroke-width: 3;
+}
+.morrow-shell .tip {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 44px;
+  padding: 18px 20px;
+  border-radius: 26px;
+  background: rgba(226, 237, 248, 0.09);
+}
+
+.morrow-shell .sound > img {
+  filter: blur(26px) saturate(1.1);
+  transform: scale(1.3);
+}
+.morrow-shell .sound::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #050d16;
+  opacity: calc(0.28 + var(--fade, 0));
+}
+.morrow-shell .cover,
+.morrow-shell .sound > :not(img) {
+  z-index: 1;
+}
+.morrow-shell .cover {
+  position: absolute;
+  left: 32px;
+  top: 98px;
+  width: 338px;
+  height: 338px;
+  border-radius: 26px;
+  overflow: hidden;
+}
+.morrow-shell .cover img {
+  object-position: 50% 92%;
+}
+.morrow-shell .sound > h4 {
+  top: 474px;
+  left: 32px;
+  font-size: 24px;
+  line-height: 30px;
+}
+.morrow-shell .sound > .dim {
+  top: 506px;
+  left: 32px;
+}
+.morrow-shell .wave {
+  position: absolute;
+  left: 32px;
+  top: 560px;
+  width: 338px;
+}
+.morrow-shell .wave path,
+.morrow-shell .pulse path,
+.morrow-shell .watch-screen path {
+  fill: none;
+  stroke: #60a5fa;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.morrow-shell .keys {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 690px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 62px;
+}
+.morrow-shell .keys svg {
+  width: 38px;
+}
+.morrow-shell .keys svg:nth-child(2) {
+  width: 34px;
+}
+
+.morrow-shell .beats .big {
+  position: absolute;
+  left: 22px;
+  top: 176px;
+  font-size: 168px;
+  letter-spacing: -9px;
+}
+.morrow-shell .beats .big b {
+  font-weight: inherit;
+}
+.morrow-shell .beats .big small {
+  font: 400 17px var(--app);
+  letter-spacing: -0.4px;
+  color: rgba(226, 237, 248, 0.62);
+  margin-left: 18px;
+}
+.morrow-shell .pulse {
+  position: absolute;
+  left: 0;
+  top: 356px;
+  width: 402px;
+}
+.morrow-shell .beats .group {
+  top: 590px;
+}
+
+.morrow-shell .behind {
+  position: absolute;
+  inset: 0;
+}
+.morrow-shell .behind h4 {
+  position: absolute;
+  left: 24px;
+  top: 78px;
+}
+.morrow-shell .behind .dim {
+  position: absolute;
+  left: 24px;
+  top: 118px;
+}
+.morrow-shell .behind .big {
+  position: absolute;
+  left: 22px;
+  top: 498px;
+}
+.morrow-shell .frost {
+  position: absolute;
+  inset: 0;
+  background: rgba(13, 31, 49, 0.62);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  backdrop-filter: blur(22px) saturate(1.3);
+}
+.morrow-shell .locked {
+  position: absolute;
+  inset: 310px 40px auto;
+  text-align: center;
+}
+.morrow-shell .locked svg {
+  width: 58px;
+  margin-bottom: 26px;
+  overflow: visible;
+  display: inline-block;
+}
+.morrow-shell .locked h4 {
+  font-size: 26px;
+  line-height: 32px;
+  margin-bottom: 8px;
+}
+.morrow-shell .locked .dim {
+  padding: 0 24px;
+}
+
+.morrow-shell .flat {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 874px;
+  height: 402px;
+  margin: -201px 0 0 -437px;
+  transform: rotate(90deg);
+  background: #000;
+}
+.morrow-shell .flat img {
+  object-position: 50% 26%;
+  opacity: 0;
+}
+.morrow-shell .flat p {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+}
+.morrow-shell .flat .time {
+  left: -10px;
+  top: 125px;
+  height: 200px;
+  line-height: 200px;
+}
+.morrow-shell .flat .time b {
+  font: 400 190px/200px var(--serif);
+  letter-spacing: -5px;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.morrow-shell .flat .state {
+  top: 298px;
+  height: 42px;
+  font-size: 34px;
+  line-height: 42px;
+  letter-spacing: -0.3px;
+}
+.morrow-shell .flat .state span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.morrow-shell .flat .state .now {
+  opacity: 1;
+  transition: opacity 0.4s 0.2s;
+}
+
+.morrow-shell .watch-screen {
+  width: 202px;
+  height: 240px;
+  border-radius: 56px;
+  background: #000;
+}
+.morrow-shell .watch-screen p {
+  position: absolute;
+  right: 24px;
+  top: 14px;
+  font: 500 17px/22px var(--app);
+}
+.morrow-shell .watch-screen b {
+  position: absolute;
+  left: 22px;
+  top: 40px;
+  font: 400 104px/1 var(--serif);
+  letter-spacing: -5px;
+}
+.morrow-shell .watch-screen small {
+  position: absolute;
+  left: 24px;
+  top: 140px;
+  font: 500 14px/18px var(--app);
+  color: rgba(226, 237, 248, 0.7);
+}
+.morrow-shell .watch-screen svg {
+  position: absolute;
+  left: 0;
+  bottom: 14px;
+  width: 202px;
+}
+
+/* Responsive custom variable overrides matching JS compact() breakpoint */
+@media (max-width: 599px), (max-width: 819px) and (min-height: 521px) {
+  :root {
+    --edge: 24px;
+    --title: min(10.6vw, 6svh, 52px);
+    --heading: min(7.6vw, 4.8svh, 40px);
+    --statement: min(8.6vw, 5svh, 44px);
+  }
+  .morrow-shell .features {
+    --row: clamp(50px, 7.2svh, 66px);
+  }
+  .morrow-shell .how li {
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .morrow-shell .how .now {
+    opacity: 1;
+    transition: opacity 0.35s 0.2s;
+  }
+}
+
+@media (min-width: 500px) and (max-width: 599px),
+  (min-width: 600px) and (max-width: 819px) and (min-height: 521px) {
+  :root {
+    --edge: 48px;
+  }
+}
+
+@media (min-width: 600px) and (max-height: 520px) {
+  :root {
+    --edge: max(36px, env(safe-area-inset-left) + 4px);
+    --title: min(4.6vw, 11svh);
+    --heading: 28px;
+    --statement: min(34px, 4.4vw);
+  }
+  .morrow-shell .features {
+    --row: clamp(28px, 9.8svh, 38px);
+  }
+}
